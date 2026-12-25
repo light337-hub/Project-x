@@ -64,6 +64,10 @@ npm run lint
 npm run build
 ~~~
 
+## Validation
+
+The pull-request workflow runs the TypeScript check and production build with Node.js 22. The Gemini API endpoint must be exercised in a Vercel development environment with a test key stored only in the server environment.
+
 ## Security
 
 - Keep GEMINI_API_KEY only in server-side environment variables.
