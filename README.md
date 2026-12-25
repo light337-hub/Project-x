@@ -28,13 +28,11 @@ npm run dev
 
 Create a local environment file based on `.env.example` for required server-side settings. Do not commit real credentials.
 
-## Important API-key security note
+## API-key security
 
-The current `vite.config.ts` defines `process.env.GEMINI_API_KEY` in the browser build. Values injected this way are visible to anyone who can inspect the deployed JavaScript bundle. A Gemini key must not be placed in a Vite client-side define or any `VITE_*` variable.
+The browser client now sends wave-generation requests to a same-origin `/api/generate-wave` endpoint. A trusted server-side function must implement this endpoint, read `GEMINI_API_KEY` from private server environment variables, validate request payloads and apply rate limits.
 
-Before public production use, move Gemini requests behind a server-side API endpoint or trusted serverless function. The server should read the key from its private environment, validate requests and apply appropriate rate limits. Rotate any key that may previously have been bundled into a public build.
-
-The client-side code currently calls the Gemini SDK directly; the documentation does not claim that the server-side proxy migration has already been implemented.
+The repository does not yet include that endpoint. AI wave generation will use the built-in fallback until the server-side function is deployed. Never add the Gemini key to Vite client-side defines or `VITE_*` variables. Rotate any key that may have been bundled into a public build.
 
 ## Build
 
