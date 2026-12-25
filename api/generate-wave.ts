@@ -83,7 +83,11 @@ export async function POST(request: Request): Promise<Response> {
 
   let body: RequestPayload;
   try {
-    body = await request.json() as RequestPayload;
+    const rawBody = await request.text();
+    if (rawBody.length > 4_000) {
+      return jsonResponse({ error: "Request body is too large." }, 413);
+    }
+    body = JSON.parse(rawBody) as RequestPayload;
   } catch {
     return jsonResponse({ error: "A valid JSON request body is required." }, 400);
   }
