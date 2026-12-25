@@ -1,0 +1,36 @@
+name: Gemini Starfighter validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  node-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type check
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify no client key injection
+        run: |
+          ! grep -R -n "process.env.GEMINI_API_KEY" vite.config.ts src services
+          grep -q "GEMINI_API_KEY" api/generate-wave.ts
